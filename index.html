@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Kaveesha &amp; Shanshana — Wedding Invitation · 29.01.2027</title>
 <link rel="preload" as="image" href="seal.webp" />
-<link rel="preload" as="image" href="front.webp" />
+<link rel="preload" as="image" href="frame-white.webp" />
+<link rel="preload" as="image" href="couple-white.webp" />
 <meta name="description" content="Together with their parents, Kaveesha Ekanayaka &amp; Shanshana Samarajeewa request the honour of your presence on Friday, 29th January 2027 at Waters Edge, Battaramulla." />
 <meta property="og:title" content="Kaveesha &amp; Shanshana — 29.01.2027" />
 <meta property="og:description" content="You are warmly invited to celebrate our wedding at Waters Edge, Battaramulla." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Wedding Invitation" />
 <meta property="og:url" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/" />
-<meta property="og:image" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=10" />
-<meta property="og:image:secure_url" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=10" />
+<meta property="og:image" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=11" />
+<meta property="og:image:secure_url" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=11" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A burgundy embossed floral envelope sealed with a gold K&amp;S wax seal — The Wedding of Kaveesha &amp; Shanshana" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=10" />
+<meta name="twitter:image" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=11" />
 <meta name="theme-color" content="#6e1a30" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -157,16 +158,35 @@ a{color:inherit}
 .open-tb .f-top{transform:rotateX(-112deg)}
 .open-tb .f-bot{transform:rotateX(112deg)}
 
-/* inside the envelope: a warm golden light that shines out as the flaps open (as in vdo1);
+/* inside the envelope: a soft white light that shines out as the flaps open (as in vdo1);
    the invitation only appears once the envelope is fully open */
 .env-glow{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden;
-  background:radial-gradient(70% 55% at 50% 50%,#fff6dc 0%,#f3d58e 22%,#c9973f 48%,#7a2a2c 82%,#4a0f1c 100%)}
+  background:radial-gradient(62% 48% at 50% 50%,#ffffff 0%,#fbf7f2 16%,#eadfd7 42%,#cdb9b1 72%,#a99089 100%)}
 .env-glow::after{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;margin:-70% 0 0 -70%;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,252,240,.95) 0%,rgba(255,236,190,.6) 22%,rgba(255,220,150,0) 60%);
+  background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(255,255,255,.7) 25%,rgba(255,255,255,0) 62%);
   transform:scale(.25);opacity:.6;transition:transform 2.2s cubic-bezier(.3,.1,.3,1),opacity 2.2s ease}
 #cover.opening .env-glow{opacity:1}
 #cover.open-tb .env-glow::after{transform:scale(1.15);opacity:1}
 #cover.lift .env-glow{opacity:0;transition:opacity 1s ease}
+
+/* the bright burst (as in vdo1): light bursts out of the centre as the flaps part, rays turn
+   slowly, then a white flash out of which the invitation appears */
+.env-rays{position:absolute;left:50%;top:49.4%;z-index:6;width:220%;aspect-ratio:1;margin:-110% 0 0 -110%;pointer-events:none;
+  opacity:0;mix-blend-mode:screen;will-change:transform,opacity;
+  background:radial-gradient(circle,#fff 0%,#fff 5%,rgba(255,253,248,.85) 11%,rgba(255,250,242,.4) 20%,rgba(255,248,236,.12) 32%,rgba(255,248,236,0) 44%),
+    repeating-conic-gradient(from 0deg,rgba(255,255,255,.42) 0deg 2.2deg,rgba(255,255,255,0) 2.2deg 9deg,rgba(255,255,255,.24) 9deg 10.5deg,rgba(255,255,255,0) 10.5deg 17deg);
+  -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 22%,transparent 46%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 22%,transparent 46%)}
+#cover.opening .env-rays{animation:rays 3.3s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes rays{
+  0%{opacity:0;transform:scale(.12) rotate(0deg)}
+  18%{opacity:.85;transform:scale(.32) rotate(6deg)}
+  45%{opacity:1;transform:scale(.7) rotate(15deg)}
+  75%{opacity:1;transform:scale(1.25) rotate(26deg)}
+  100%{opacity:0;transform:scale(1.7) rotate(34deg)}}
+.env-flash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,#fff 0%,#fff 45%,rgba(255,255,255,.88) 100%)}
+#cover.opening .env-flash{animation:flash 3.5s ease forwards}
+@keyframes flash{0%,48%{opacity:0}70%,77%{opacity:.92}100%{opacity:0}}
 
 /* soft studio light: a slow glint glides over the embossed paper; deeper edges */
 .env-light{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;transition:opacity .5s;
@@ -183,13 +203,17 @@ a{color:inherit}
 .seal{
   position:absolute;left:50.05%;top:49.2%;z-index:8;width:clamp(104px,29vmin,170px);aspect-ratio:1;
   transform:translate(-50%,-50%);transition:transform .25s var(--ease-out);
-  filter:drop-shadow(0 7px 7px rgba(25,0,5,.55));
+  filter:drop-shadow(0 4px 6px rgba(25,0,5,.38));
   animation:sealIn 1.1s .3s var(--ease-out) backwards;
 }
 @keyframes sealIn{from{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
 .seal::before{content:"";position:absolute;inset:-14%;border-radius:50%;border:1.5px solid rgba(243,226,178,.85);opacity:0;animation:ping 2.6s 2s ease-out infinite}
 @keyframes ping{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .seal .half{position:absolute;inset:0;transition:transform 1s cubic-bezier(.3,.1,.3,1),opacity .9s}
+/* the seal is toned down so it sits softly on the burgundy paper */
+.seal .half{filter:saturate(.6) hue-rotate(-9deg) brightness(.92) contrast(.88);opacity:.94}
+.seal .half svg{opacity:0;transition:opacity .6s}
+.seal.fonts .half svg{opacity:1}
 .seal .half img,.seal .half svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;user-select:none;-webkit-user-drag:none}
 .seal .h1{clip-path:polygon(0 0,53% 0,47% 17%,56% 34%,45% 52%,55% 69%,47% 85%,52% 100%,0 100%)}
 .seal .h2{clip-path:polygon(53% 0,100% 0,100% 100%,52% 100%,47% 85%,55% 69%,45% 52%,56% 34%,47% 17%)}
@@ -207,7 +231,7 @@ a{color:inherit}
 .env-to b{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(1.9rem,8vmin,3.4rem);line-height:1.2;margin-top:2px;word-break:break-word}
 .broken .env-to{opacity:0}
 
-.cover-hint{position:absolute;left:0;right:0;bottom:max(26px,6vh);z-index:7;display:flex;flex-direction:column;align-items:center;gap:4px;
+.cover-hint{position:absolute;left:0;right:0;bottom:max(78px,9vh);z-index:7;display:flex;flex-direction:column;align-items:center;gap:4px;
   pointer-events:none;opacity:0;animation:rise 1s 1.6s var(--ease-out) forwards;transition:opacity .5s}
 .cover-hint .script{font-size:clamp(1.5rem,6vw,1.9rem);color:#f3e2b2;text-shadow:0 1px 3px rgba(30,0,8,.6)}
 .cover-hint small{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;font-weight:700;color:var(--gold-l);opacity:.85;padding-left:.4em}
@@ -226,7 +250,7 @@ body.inside{background:#2c0812}
 body:not(.inside) #inv{opacity:0}
 #inv{transition:opacity .9s ease}
 #inv{position:relative;z-index:2;max-width:560px;margin:0 auto;overflow:hidden;color:var(--ink);
-  background:var(--noise),linear-gradient(180deg,#f8e7d7,#f6e4d3 50%,#f8e7d7);box-shadow:0 0 80px rgba(0,0,0,.45)}
+  background:linear-gradient(180deg,#f9f7f2,#f6f3ed 50%,#f9f7f2);box-shadow:0 0 80px rgba(0,0,0,.45)}
 #inv section{position:relative}
 .iv-sec>*:not(.rose){position:relative;z-index:1}
 .has-tr{padding-top:clamp(150px,42vw,210px)}
@@ -248,28 +272,34 @@ body:not(.inside) #inv{opacity:0}
 .iv-sec{padding:clamp(56px,11vh,96px) 26px;text-align:center}
 .flour{display:block;width:150px;height:18px;margin:14px auto 0;color:var(--gold)}
 
-/* ---- opening screen: the framed card with roses ---- */
-.iv-hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  padding:clamp(64px,10.5svh,100px) 27% 0 6%;text-shadow:0 0 14px #f8e7d7,0 0 4px #f8e7d7;
-  /* the couple walking away, framed by roses: the drawing fills the screen, pinned to the bottom, and the
-     names sit in the open paper above the couple */
-  background:#f8e7d7 url(front.webp) 50% 100%/cover no-repeat}
+/* ---- opening screen: the rose frame, the names, and the couple walking away ----
+   The frame's top half is pinned to the top and its bottom half to the bottom, so it fills any screen
+   with the roses and gold lines intact. The couple is a separate cut-out placed exactly as in the
+   drawing; on short phones they shrink a little so the names never run onto them. */
+.iv-hero{--hw:min(100vw,560px);position:relative;height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;
+  padding-top:calc(var(--hw) * .235);background:#f9f7f2;text-shadow:0 0 14px #f9f7f2,0 0 4px #f9f7f2}
+.iv-hero::before,.iv-hero::after{content:"";position:absolute;left:0;right:0;z-index:0;pointer-events:none;
+  background:url(frame-white.webp) no-repeat;background-size:100% auto}
+.iv-hero::before{top:0;height:50%;background-position:50% 0}
+.iv-hero::after{bottom:0;height:50%;background-position:50% 100%}
 .iv-hero>*{position:relative;z-index:1}
-.iv-hero>.scroll-cue{position:absolute;z-index:2}
-@media (min-aspect-ratio:9/16){.iv-hero{background-size:auto 100%}}
+.hero-text{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 30% 0 5%}
+.hero-couple{flex:1 1 0;min-height:0;margin:10px 0 calc(var(--hw) * .317)}
+.hero-couple img{position:absolute;bottom:0;left:47.1%;transform:translateX(-50%);display:block;width:auto;max-width:none;
+  height:min(100%,calc(var(--hw) * .943));user-select:none;-webkit-user-drag:none}
 .iv-hero .iv-caps{letter-spacing:.17em;font-size:clamp(.62rem,2.8vw,.76rem);line-height:1.7}
 .hero-date{margin-top:4px}
 .hero-dear{margin-bottom:4px}
-.hero-dear .g-name{font-family:'Pinyon Script',cursive;font-size:1.5em;letter-spacing:0;text-transform:none;color:var(--wine);font-weight:400;padding:0}
+.hero-dear .g-name{display:block;line-height:1.15;margin-top:2px;font-family:'Pinyon Script',cursive;font-size:1.5em;letter-spacing:0;text-transform:none;color:var(--wine);font-weight:400;padding:0}
 .hero-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.28em;font-weight:400;margin-top:4px}
 .hero-names .nm{font-family:'Pinyon Script',cursive;color:var(--wine);font-size:clamp(2.15rem,10vw,2.9rem);line-height:1.02}
 .hero-names .amp{font-family:'Pinyon Script',cursive;color:var(--gold);font-size:clamp(1.5rem,7vw,2rem);line-height:1}
-.arch{position:relative;margin:0 auto;width:min(72vw,310px);aspect-ratio:3/4;
-  border-radius:999px 999px 10px 10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(90,20,30,.55)}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;transform:scale(1.12);transition:transform 3.5s var(--ease-out)}
-.arch.in img{transform:scale(1)}
-.arch::after{content:"";position:absolute;inset:7px;border:1px solid rgba(243,226,178,.85);border-radius:999px 999px 6px 6px;pointer-events:none}
-.scroll-cue{position:absolute;right:9%;bottom:max(60px,11vh);display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--wine)}
+/* short phones: slightly smaller names so the couple keeps more room */
+@media (max-height:700px){
+  .hero-names .nm{font-size:clamp(1.9rem,8.8vw,2.5rem)}
+  .hero-dear .g-name{font-size:1.35em}
+}
+.iv-hero>.scroll-cue{position:absolute;z-index:2;right:8%;bottom:calc(var(--hw) * .16);display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--wine)}
 .scroll-cue span{font-family:'Pinyon Script',cursive;font-size:1.55rem;line-height:1}
 .scroll-cue svg{width:18px;height:18px;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}
@@ -284,7 +314,7 @@ body:not(.inside) #inv{opacity:0}
 .tiles{display:flex;justify-content:center;gap:clamp(10px,3.5vw,18px);margin-top:28px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:9px}
 .tile-box{position:relative;width:clamp(84px,25vw,112px);aspect-ratio:1;border-radius:14px;overflow:hidden;
-  background:linear-gradient(160deg,#fffaf3,#f3e4d2);border:1px solid rgba(176,138,82,.55);box-shadow:0 12px 26px -14px rgba(90,40,20,.55);
+  background:linear-gradient(160deg,#fffdf9,#f3eee6);border:1px solid rgba(176,138,82,.55);box-shadow:0 12px 26px -14px rgba(90,40,20,.55);
   display:grid;place-items:center;touch-action:none}
 .tile-box b{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--wine);font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1}
 .tile-box b.sm{font-size:clamp(1.05rem,4.6vw,1.35rem);letter-spacing:.04em}
@@ -316,14 +346,14 @@ body:not(.inside) #inv{opacity:0}
 .tl-line i{position:absolute;inset:0;background:linear-gradient(180deg,var(--gold-l),var(--gold));transform-origin:50% 0;transform:scaleY(var(--p,0))}
 .tl-item{position:relative;display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;min-height:150px}
 .tl-item+.tl-item{margin-top:16px}
-.tl-dot{grid-column:2;justify-self:center;width:11px;height:11px;border-radius:50%;background:#f8e7d7;border:1.5px solid var(--gold);box-shadow:0 0 0 4px #f8e7d7;transition:background .6s}
+.tl-dot{grid-column:2;justify-self:center;width:11px;height:11px;border-radius:50%;background:#f9f7f2;border:1.5px solid var(--gold);box-shadow:0 0 0 4px #f9f7f2;transition:background .6s}
 .tl-item.in .tl-dot{background:var(--gold)}
 .tl-ico{grid-row:1;display:grid;place-items:center}
 .tl-ico svg{width:clamp(78px,24vw,104px);height:auto;overflow:visible}
 .tl-ico svg *{fill:none;stroke:url(#gFoil);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease-io) .2s}
 .tl-item.in .tl-ico svg *{stroke-dashoffset:0}
 .tl-txt{grid-row:1;display:flex;flex-direction:column;gap:2px}
-.tl-txt b{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--wine);font-size:clamp(1.8rem,8vw,2.3rem);line-height:1.1}
+.tl-txt b{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--wine);font-size:clamp(1.55rem,7.4vw,2.3rem);line-height:1.1;white-space:nowrap}
 .tl-txt span{font-size:clamp(.66rem,2.9vw,.78rem);letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold-d);line-height:1.6}
 .tl-item.l .tl-ico{grid-column:1}.tl-item.l .tl-txt{grid-column:3;text-align:left;padding-left:6px}
 .tl-item.r .tl-ico{grid-column:3}.tl-item.r .tl-txt{grid-column:1;text-align:right;padding-right:6px}
@@ -341,7 +371,7 @@ body:not(.inside) #inv{opacity:0}
 /* ---- location ---- */
 .venue{font-family:'Alex Brush',cursive;font-size:clamp(2.3rem,10vw,3rem);color:var(--wine);letter-spacing:0;text-transform:none;font-weight:400;line-height:1.2;margin-top:10px;padding:0}
 .map{position:relative;margin:24px auto 0;width:min(100%,400px);aspect-ratio:4/3.2;border-radius:16px;overflow:hidden;border:1px solid rgba(176,138,82,.6);
-  box-shadow:0 18px 40px -20px rgba(90,40,20,.6);background:#efe2d2}
+  box-shadow:0 18px 40px -20px rgba(90,40,20,.6);background:#f1e9df}
 .map iframe{width:100%;height:100%;border:0;display:block}
 .map .open-maps{position:absolute;left:10px;top:10px;padding:7px 12px;border-radius:8px;background:#fff;color:#1a73e8;font:600 .78rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 
@@ -406,6 +436,7 @@ body:not(.inside) #inv{opacity:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.25s!important;transition-delay:0s!important}
   .env-box,.env-light::before{animation:none!important}
+  .env-rays,.env-flash{display:none}
 }
 </style>
 </head>
@@ -432,6 +463,8 @@ body:not(.inside) #inv{opacity:0}
     <div class="flap f-left"><i></i></div>
     <div class="flap f-right"><i></i></div>
     <div class="env-light"></div>
+    <div class="env-rays"></div>
+    <div class="env-flash"></div>
     <div class="seal" id="seal"><div class="half h1"></div><div class="half h2"></div><div class="half whole"></div></div>
   </div>
   <div class="env-to" id="envTo">
@@ -449,26 +482,24 @@ body:not(.inside) #inv{opacity:0}
 
   <!-- opening screen: the framed card -->
   <section class="iv-hero" id="ivHero">
-    <p class="iv-caps hero-dear rv" id="dearLine" hidden>Dear <span class="g-name"></span></p>
-    <p class="iv-caps rv" style="--d:.2s">Welcome to the wedding of</p>
-    <h1 class="hero-names">
-      <span class="nm sp" data-d=".5">Kaveesha</span>
-      <span class="amp sp" data-d="1.1">&amp;</span>
-      <span class="nm sp" data-d="1.4">Shanshana</span>
-    </h1>
-    <span class="iv-caps hero-date rv" style="--d:2s">29 · 01 · 2027</span>
+    <div class="hero-text">
+      <p class="iv-caps hero-dear rv" id="dearLine" hidden>Dear <span class="g-name"></span></p>
+      <p class="iv-caps rv" style="--d:.2s">Welcome to the wedding of</p>
+      <h1 class="hero-names">
+        <span class="nm sp" data-d=".5">Kaveesha</span>
+        <span class="amp sp" data-d="1.1">&amp;</span>
+        <span class="nm sp" data-d="1.4">Shanshana</span>
+      </h1>
+      <span class="iv-caps hero-date rv" style="--d:2s">29 · 01 · 2027</span>
+    </div>
+    <div class="hero-couple"><img src="couple-white.webp" alt="The bride and groom walking hand in hand" draggable="false" /></div>
     <a class="scroll-cue rv" style="--d:2.4s" href="#ivDate"><span>Scroll down</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></a>
   </section>
 
-  <!-- the couple, in an arch -->
-  <section class="iv-sec iv-photo">
-    <div class="arch rv"><img src="couple.jpg" alt="Kaveesha and Shanshana" loading="lazy" /></div>
-  </section>
-
   <!-- the date: scratch the three gold tiles -->
   <section class="iv-sec has-tr" id="ivDate">
-    <img class="rose tr" src="roses-tr.webp" alt="" aria-hidden="true" loading="lazy" />
+    <img class="rose tr" src="roses-tr-white.webp" alt="" aria-hidden="true" loading="lazy" />
     <h2 class="iv-title sp">The Date</h2>
     <p class="iv-sub rv" style="--d:.3s">✦ Scratch to reveal the date ✦</p>
     <div class="tiles rv" style="--d:.5s">
@@ -506,7 +537,7 @@ body:not(.inside) #inv{opacity:0}
       <span class="g-line g-name rv" style="--d:1.5s"></span>
       <span class="iv-caps gap rv" style="--d:1.6s">To celebrate the wedding of their children</span>
     </div>
-    <img class="rose bl" src="roses-bl.webp" alt="" aria-hidden="true" loading="lazy" />
+    <img class="rose bl" src="roses-bl-white.webp" alt="" aria-hidden="true" loading="lazy" />
   </section>
 
   <!-- timeline: the line draws as you scroll -->
@@ -550,7 +581,7 @@ body:not(.inside) #inv{opacity:0}
 
   <!-- countdown -->
   <section class="iv-sec has-tr">
-    <img class="rose tr" src="roses-tr.webp" alt="" aria-hidden="true" loading="lazy" />
+    <img class="rose tr" src="roses-tr-white.webp" alt="" aria-hidden="true" loading="lazy" />
     <h2 class="iv-title sp">The Celebration Begins</h2>
     <div class="cd rv" style="--d:.4s">
       <div class="cd-cell"><span class="cd-val" id="cdD"></span><span class="cd-lbl">Days</span></div>
@@ -601,7 +632,7 @@ body:not(.inside) #inv{opacity:0}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Envelope Again
       </button>
     </div>
-    <img class="rose bl" src="roses-bl.webp" alt="" aria-hidden="true" loading="lazy" />
+    <img class="rose bl" src="roses-bl-white.webp" alt="" aria-hidden="true" loading="lazy" />
   </section>
 </main>
 
@@ -706,6 +737,12 @@ body:not(.inside) #inv{opacity:0}
         ${mono(3, 4, '#fff6d0', .75)}${mono(-3, -3, '#4a2e05', .7)}${mono(0, 0, '#86590f', 1)}
       </svg>`;
     $$('#seal .half').forEach(h => h.innerHTML = html);
+    // write K&S only once the script font is ready (never in a fallback font)
+    const sealEl = $('#seal'), showMono = () => sealEl.classList.add('fonts');
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('60px "Pinyon Script"', 'K&S').then(showMono, showMono);
+      setTimeout(showMono, 4000);
+    } else showMono();
   })();
 
   /* ================= AMBIENT FX: drifting gold grass seeds + sparkle ================= */
@@ -855,7 +892,7 @@ body:not(.inside) #inv{opacity:0}
     e.target.classList.add('in'); io.unobserve(e.target);
     if (e.target.classList.contains('map')) { const f = $('#mapFrame'); if (!f.src) f.src = f.dataset.src; }
   }), { rootMargin: '0px 0px -12% 0px', threshold: .01 });
-  function watch() { $$('.rv, .sp, .rose, .tl-item, .card-arch, .arch', inv).forEach(el => { if (!hero.contains(el)) io.observe(el); }); }
+  function watch() { $$('.rv, .sp, .rose, .tl-item, .card-arch', inv).forEach(el => { if (!hero.contains(el)) io.observe(el); }); }
 
   // the timeline line fills as the guest scrolls past it
   const tl = $('#tl'), tlFill = $('#tlFill');
