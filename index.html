@@ -6,7 +6,7 @@
 <title>Kaveesha &amp; Shanshana — Wedding Invitation · 29.01.2027</title>
 <link rel="preload" as="image" href="seal.webp" />
 <link rel="preload" as="image" href="frame-white.webp" />
-<link rel="preload" as="image" href="couple-white.webp" />
+<link rel="preload" as="image" href="couple.webp" />
 <meta name="description" content="Together with their parents, Kaveesha Ekanayaka &amp; Shanshana Samarajeewa request the honour of your presence on Friday, 29th January 2027 at Waters Edge, Battaramulla." />
 <meta property="og:title" content="Kaveesha &amp; Shanshana — 29.01.2027" />
 <meta property="og:description" content="You are warmly invited to celebrate our wedding at Waters Edge, Battaramulla." />
@@ -272,7 +272,7 @@ body:not(.inside) #inv{opacity:0}
 .iv-sec{padding:clamp(56px,11vh,96px) 26px;text-align:center}
 .flour{display:block;width:150px;height:18px;margin:14px auto 0;color:var(--gold)}
 
-/* ---- opening screen: the rose frame, the names, and the couple walking away ----
+/* ---- opening screen: the rose frame, the names, and the couple ----
    The frame's top half is pinned to the top and its bottom half to the bottom, so it fills any screen
    with the roses and gold lines intact. The couple is a separate cut-out placed exactly as in the
    drawing; on short phones they shrink a little so the names never run onto them. */
@@ -285,10 +285,9 @@ body:not(.inside) #inv{opacity:0}
 .iv-hero>*{position:relative;z-index:1}
 .hero-text{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 30% 0 5%}
 .hero-couple{flex:1 1 0;min-height:0;margin:10px 0 calc(var(--hw) * .317)}
-.hero-couple img{position:absolute;bottom:0;left:47.1%;transform:translateX(-50%);display:block;width:auto;max-width:none;
-  height:min(100%,calc(var(--hw) * .943));user-select:none;-webkit-user-drag:none}
+.hero-couple img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:block;width:auto;max-width:none;
+  height:min(100%,calc(var(--hw) * 1.08));user-select:none;-webkit-user-drag:none}
 .iv-hero .iv-caps{letter-spacing:.17em;font-size:clamp(.62rem,2.8vw,.76rem);line-height:1.7}
-.hero-date{margin-top:4px}
 .hero-dear{margin-bottom:4px}
 .hero-dear .g-name{display:block;line-height:1.15;margin-top:2px;font-family:'Pinyon Script',cursive;font-size:1.5em;letter-spacing:0;text-transform:none;color:var(--wine);font-weight:400;padding:0}
 .hero-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.28em;font-weight:400;margin-top:4px}
@@ -490,9 +489,8 @@ body:not(.inside) #inv{opacity:0}
         <span class="amp sp" data-d="1.1">&amp;</span>
         <span class="nm sp" data-d="1.4">Shanshana</span>
       </h1>
-      <span class="iv-caps hero-date rv" style="--d:2s">29 · 01 · 2027</span>
     </div>
-    <div class="hero-couple"><img src="couple-white.webp" alt="The bride and groom walking hand in hand" draggable="false" /></div>
+    <div class="hero-couple"><img src="couple.webp" alt="The bride and groom in traditional Kandyan dress, holding hands" draggable="false" /></div>
     <a class="scroll-cue rv" style="--d:2.4s" href="#ivDate"><span>Scroll down</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></a>
   </section>
@@ -626,7 +624,6 @@ body:not(.inside) #inv{opacity:0}
   <!-- closing -->
   <section class="iv-sec iv-end has-bl">
     <span class="nm sp">Kaveesha &amp; Shanshana</span>
-    <span class="iv-caps rv" style="--d:.6s">29 · 01 · 2027</span>
     <div class="btn-row rv" style="--d:.8s">
       <button class="btn btn-ghost" id="replayBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Envelope Again
