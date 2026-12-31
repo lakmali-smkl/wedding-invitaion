@@ -12,15 +12,15 @@
 <meta property="og:description" content="You are warmly invited to celebrate our wedding at Waters Edge, Battaramulla." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Wedding Invitation" />
-<meta property="og:url" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/" />
-<meta property="og:image" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=11" />
-<meta property="og:image:secure_url" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=11" />
+<meta property="og:url" content="https://kave-shanshana.wedding-ks-2027.workers.dev/" />
+<meta property="og:image" content="https://kave-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=12" />
+<meta property="og:image:secure_url" content="https://kave-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=12" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A burgundy embossed floral envelope sealed with a gold K&amp;S wax seal — The Wedding of Kaveesha &amp; Shanshana" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://kaveesha-and-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=11" />
+<meta name="twitter:image" content="https://kave-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=12" />
 <meta name="theme-color" content="#6e1a30" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -107,10 +107,16 @@ a{color:inherit}
   transition:opacity 1.6s ease}
 #cover.opening::before{opacity:1}
 #cover.lift::before{opacity:0}
+/* the open envelope melts away, uncovering the invitation that is already lying underneath */
+#cover.lift{opacity:0;transition:opacity 1.8s ease}
 /* blurred table behind the envelope (wide screens only) */
 .env-bg{position:absolute;inset:-40px;z-index:0;pointer-events:none;transition:opacity 1.4s ease;
   background:radial-gradient(60% 70% at 50% 45%,rgba(60,8,24,.35),rgba(12,0,4,.85)),url(envelope.jpg) center/cover;filter:blur(22px)}
-#cover.opening .env-bg{opacity:0}
+/* while the envelope opens, the table keeps a window the size of the envelope, so the invitation
+   shows only through the opening flaps; the table fades once the envelope melts away */
+#cover.opening .env-bg{-webkit-mask:linear-gradient(#000 0 0) center/var(--bw) var(--bh) no-repeat,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) center/var(--bw) var(--bh) no-repeat exclude,linear-gradient(#000 0 0)}
+#cover.lift .env-bg{opacity:0}
 
 /* the envelope itself: gently floats in 3D under the light */
 .env-box{position:absolute;left:50%;top:50%;z-index:1;width:var(--bw);height:var(--bh);
@@ -121,8 +127,8 @@ a{color:inherit}
 @media (min-aspect-ratio:4/5){
   .env-box{box-shadow:0 30px 60px rgba(8,0,3,.6),0 8px 18px rgba(8,0,3,.45);transition:opacity 1.8s ease}
   /* on wide screens the opened flaps would stay in view, so the envelope melts away */
-  #cover.open-tb .flap>i{opacity:0;transition:opacity .9s ease .8s}
-  #cover.lift .env-box{opacity:0;transition:opacity 1s ease}
+  #cover.open-tb .flap>i{opacity:0;transition:opacity 1.6s ease 1.2s}
+  #cover.lift .env-box{opacity:0;transition:opacity 1.6s ease}
 }
 #cover.opening .env-box{box-shadow:none}
 @keyframes envFloat{
@@ -132,10 +138,10 @@ a{color:inherit}
 #cover.og-shot .env-box{animation:none;transform:none}
 
 .flap{position:absolute;inset:0;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  will-change:transform;transition:transform 1.7s cubic-bezier(.25,.12,.4,1)}
+  will-change:transform;transition:transform 2.8s cubic-bezier(.45,.05,.3,1)}
 .flap>i{position:absolute;inset:0;display:block;overflow:hidden;background:url(envelope.jpg) 0 0/100% 100% no-repeat}
 /* the flap darkens as it turns away from the light (3D shading) */
-.flap>i::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+.flap>i::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s ease;
   background:linear-gradient(var(--sh,90deg),rgba(20,0,6,.15),rgba(20,0,6,.6))}
 .f-left>i::after{--sh:90deg}.f-right>i::after{--sh:270deg}.f-top>i::after{--sh:180deg}.f-bot>i::after{--sh:0deg}
 .open-sides .f-left>i::after,.open-sides .f-right>i::after,.open-tb .f-top>i::after,.open-tb .f-bot>i::after{opacity:1}
@@ -154,39 +160,12 @@ a{color:inherit}
 /* each flap folds back on its outer edge (hinged paper), as in the video */
 .open-sides .f-left{transform:rotateY(100deg)}
 .open-sides .f-right{transform:rotateY(-100deg)}
-.open-tb .f-top,.open-tb .f-bot{transition:transform 1.35s cubic-bezier(.4,.05,.62,1)}
+.open-tb .f-top,.open-tb .f-bot{transition:transform 2.6s cubic-bezier(.45,.05,.3,1)}
 .open-tb .f-top{transform:rotateX(-112deg)}
 .open-tb .f-bot{transform:rotateX(112deg)}
 
-/* inside the envelope: a soft white light that shines out as the flaps open (as in vdo1);
-   the invitation only appears once the envelope is fully open */
-.env-glow{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden;
-  background:radial-gradient(62% 48% at 50% 50%,#ffffff 0%,#fbf7f2 16%,#eadfd7 42%,#cdb9b1 72%,#a99089 100%)}
-.env-glow::after{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;margin:-70% 0 0 -70%;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(255,255,255,.7) 25%,rgba(255,255,255,0) 62%);
-  transform:scale(.25);opacity:.6;transition:transform 2.2s cubic-bezier(.3,.1,.3,1),opacity 2.2s ease}
-#cover.opening .env-glow{opacity:1}
-#cover.open-tb .env-glow::after{transform:scale(1.15);opacity:1}
-#cover.lift .env-glow{opacity:0;transition:opacity 1s ease}
-
-/* the bright burst (as in vdo1): light bursts out of the centre as the flaps part, rays turn
-   slowly, then a white flash out of which the invitation appears */
-.env-rays{position:absolute;left:50%;top:49.4%;z-index:6;width:220%;aspect-ratio:1;margin:-110% 0 0 -110%;pointer-events:none;
-  opacity:0;mix-blend-mode:screen;will-change:transform,opacity;
-  background:radial-gradient(circle,#fff 0%,#fff 5%,rgba(255,253,248,.85) 11%,rgba(255,250,242,.4) 20%,rgba(255,248,236,.12) 32%,rgba(255,248,236,0) 44%),
-    repeating-conic-gradient(from 0deg,rgba(255,255,255,.42) 0deg 2.2deg,rgba(255,255,255,0) 2.2deg 9deg,rgba(255,255,255,.24) 9deg 10.5deg,rgba(255,255,255,0) 10.5deg 17deg);
-  -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 22%,transparent 46%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 22%,transparent 46%)}
-#cover.opening .env-rays{animation:rays 3.3s cubic-bezier(.3,.1,.3,1) forwards}
-@keyframes rays{
-  0%{opacity:0;transform:scale(.12) rotate(0deg)}
-  18%{opacity:.85;transform:scale(.32) rotate(6deg)}
-  45%{opacity:1;transform:scale(.7) rotate(15deg)}
-  75%{opacity:1;transform:scale(1.25) rotate(26deg)}
-  100%{opacity:0;transform:scale(1.7) rotate(34deg)}}
-.env-flash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 50% 50%,#fff 0%,#fff 45%,rgba(255,255,255,.88) 100%)}
-#cover.opening .env-flash{animation:flash 3.5s ease forwards}
-@keyframes flash{0%,48%{opacity:0}70%,77%{opacity:.92}100%{opacity:0}}
+/* inside the envelope: the invitation paper, seen as the flaps open;
+   the invitation itself only appears once the envelope is fully open */
 
 /* soft studio light: a slow glint glides over the embossed paper; deeper edges */
 .env-light{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;transition:opacity .5s;
@@ -209,7 +188,7 @@ a{color:inherit}
 @keyframes sealIn{from{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
 .seal::before{content:"";position:absolute;inset:-14%;border-radius:50%;border:1.5px solid rgba(243,226,178,.85);opacity:0;animation:ping 2.6s 2s ease-out infinite}
 @keyframes ping{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-.seal .half{position:absolute;inset:0;transition:transform 1s cubic-bezier(.3,.1,.3,1),opacity .9s}
+.seal .half{position:absolute;inset:0;transition:transform 1.5s cubic-bezier(.3,.1,.3,1),opacity 1.4s}
 /* the seal is toned down so it sits softly on the burgundy paper */
 .seal .half{filter:saturate(.6) hue-rotate(-9deg) brightness(.92) contrast(.88);opacity:.94}
 .seal .half svg{opacity:0;transition:opacity .6s}
@@ -246,9 +225,10 @@ a{color:inherit}
       countdown and the location map; each piece fades in as it arrives).
    ===================================================================== */
 body.inside{background:#2c0812}
-/* the invitation stays hidden until the envelope is fully open, then fades in under the fading light */
+/* the invitation stays hidden behind the closed envelope; it fades in underneath as the seal breaks,
+   so it is already there, coming to life, as the flaps fold open */
 body:not(.inside) #inv{opacity:0}
-#inv{transition:opacity .9s ease}
+#inv{transition:opacity 1.4s ease}
 #inv{position:relative;z-index:2;max-width:560px;margin:0 auto;overflow:hidden;color:var(--ink);
   background:linear-gradient(180deg,#f9f7f2,#f6f3ed 50%,#f9f7f2);box-shadow:0 0 80px rgba(0,0,0,.45)}
 #inv section{position:relative}
@@ -435,7 +415,6 @@ body:not(.inside) #inv{opacity:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.25s!important;transition-delay:0s!important}
   .env-box,.env-light::before{animation:none!important}
-  .env-rays,.env-flash{display:none}
 }
 </style>
 </head>
@@ -456,14 +435,11 @@ body:not(.inside) #inv{opacity:0}
 <div id="cover" role="button" tabindex="0" aria-label="Open the invitation">
   <div class="env-bg"></div>
   <div class="env-box">
-    <div class="env-glow"></div>
     <div class="flap f-bot"><i></i></div>
     <div class="flap f-top"><i></i></div>
     <div class="flap f-left"><i></i></div>
     <div class="flap f-right"><i></i></div>
     <div class="env-light"></div>
-    <div class="env-rays"></div>
-    <div class="env-flash"></div>
     <div class="seal" id="seal"><div class="half h1"></div><div class="half h2"></div><div class="half whole"></div></div>
   </div>
   <div class="env-to" id="envTo">
@@ -838,12 +814,13 @@ body:not(.inside) #inv{opacity:0}
     if (opened) return; opened = true;
     cover.classList.add('broken', 'opening', 'open-sides');   // side flaps fold back on their outer edges
     setMusic(true);
-    await wait(950);                      // top & bottom fold back once the sides are nearly gone
+    await wait(500);
+    startInvite();                         // the invitation comes to life under the opening flaps
+    await wait(1200);                     // top & bottom fold back once the sides are well on their way
     cover.classList.add('open-tb');
-    await wait(1550);                     // all four flaps fully open, golden light inside
-    cover.classList.add('lift');           // the light fades and the invitation appears
-    startInvite();
-    await wait(1100);
+    await wait(1700);                     // the flaps have folded out of sight
+    cover.classList.add('lift');           // the last of the envelope melts away
+    await wait(1900);
     cover.classList.add('done');
     document.body.classList.remove('locked');
   }
@@ -1022,7 +999,11 @@ body:not(.inside) #inv{opacity:0}
     $('#creatorFab').addEventListener('click', openSheet);
     bg.addEventListener('click', closeSheet);
     addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-    const linkFor = n => location.origin + location.pathname + '?guest=' + encodeURIComponent(n);
+    // guest links always point at the public website (the og:url address), even when this page is
+    // opened from the computer, so WhatsApp can show the envelope preview and the guest can open it
+    const SITE = (document.querySelector('meta[property="og:url"]') || {}).content
+      || 'https://kave-shanshana.wedding-ks-2027.workers.dev/';
+    const linkFor = n => SITE + '?guest=' + encodeURIComponent(n);
     const need = () => {
       const n = compose();
       if (!n) { input.focus(); input.placeholder = 'Please type the guest name first'; return null; }
