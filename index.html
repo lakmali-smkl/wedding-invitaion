@@ -12,15 +12,15 @@
 <meta property="og:description" content="You are warmly invited to celebrate our wedding at Waters Edge, Battaramulla." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Wedding Invitation" />
-<meta property="og:url" content="https://kave-shanshana.wedding-ks-2027.workers.dev/" />
-<meta property="og:image" content="https://kave-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=12" />
-<meta property="og:image:secure_url" content="https://kave-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=12" />
+<meta property="og:url" content="https://kaveesha-shanshana.wedding-ks-2027.workers.dev/" />
+<meta property="og:image" content="https://kaveesha-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=13" />
+<meta property="og:image:secure_url" content="https://kaveesha-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=13" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A burgundy embossed floral envelope sealed with a gold K&amp;S wax seal — The Wedding of Kaveesha &amp; Shanshana" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://kave-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=12" />
+<meta name="twitter:image" content="https://kaveesha-shanshana.wedding-ks-2027.workers.dev/preview.jpg?v=13" />
 <meta name="theme-color" content="#6e1a30" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -301,9 +301,6 @@ body:not(.inside) #inv{opacity:0}
 .tile-box.done canvas{opacity:0;pointer-events:none}
 .tile-box.done b{animation:pop .7s var(--ease-out)}
 .tile small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--gold);padding-left:.3em}
-.date-after{margin-top:24px;opacity:0;transform:translateY(12px);transition:opacity 1s ease,transform 1s var(--ease-out)}
-.date-after.show{opacity:1;transform:none}
-.date-after .iv-serif{margin-top:4px}
 
 /* ---- arched invitation card ---- */
 .card-arch{position:relative;margin:0 auto;width:min(100%,400px);padding:clamp(78px,20vw,104px) 26px 46px}
@@ -349,6 +346,37 @@ body:not(.inside) #inv{opacity:0}
 
 /* ---- location ---- */
 .venue{font-family:'Alex Brush',cursive;font-size:clamp(2.3rem,10vw,3rem);color:var(--wine);letter-spacing:0;text-transform:none;font-weight:400;line-height:1.2;margin-top:10px;padding:0}
+/* the venue: the line drawing appears as if being drawn, part by part (building, palms, tree,
+   water, birds), each revealed by a soft sweep; then the water ripples and the birds drift */
+.hotel{position:relative;display:block;width:min(100%,400px);aspect-ratio:900/500;margin:22px auto 0}
+.hl{position:absolute;inset:0;background:url(hotel.webp) 0 0/100% 100% no-repeat;
+  -webkit-mask:linear-gradient(to top,#000 40%,transparent 60%) 0 0/100% 250% no-repeat;mask:linear-gradient(to top,#000 40%,transparent 60%) 0 0/100% 250% no-repeat;
+  transition:-webkit-mask-position 2.6s var(--ease-io),mask-position 2.6s var(--ease-io)}
+.hotel.in .hl{-webkit-mask-position:0 100%;mask-position:0 100%}
+.hl-water,.hl-birds{-webkit-mask-image:linear-gradient(to right,#000 40%,transparent 60%);mask-image:linear-gradient(to right,#000 40%,transparent 60%);
+  -webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+.hotel.in .hl-water,.hotel.in .hl-birds{-webkit-mask-position:0 0;mask-position:0 0}
+.hl-palm{clip-path:polygon(0 0,29% 0,29% 22%,21% 22%,21% 76.6%,0 76.6%);transition-delay:1s}
+.hl-bld{clip-path:polygon(29% 0,50% 0,50% 15%,76% 15%,76% 0,84% 0,84% 76.6%,21% 76.6%,21% 22%,29% 22%);transition-delay:.2s}
+.hl-tree{clip-path:polygon(84% 0,100% 0,100% 76.6%,84% 76.6%);transition-delay:1.5s}
+.hl-water{clip-path:polygon(0 76.6%,100% 76.6%,100% 100%,0 100%);transition-delay:2s}
+.hl-birds{clip-path:polygon(50% 0,76% 0,76% 15%,50% 15%);transition-delay:2.8s}
+.hotel.in .hl-water{animation:ripple 4s ease-in-out 5s infinite alternate}
+.hotel.in .hl-birds{animation:glide 6s ease-in-out 5.5s infinite alternate}
+@keyframes ripple{to{transform:translateX(5px)}}
+@keyframes glide{to{transform:translate(-6px,-4px)}}
+/* after the date is scratched: the clasped hands appear as if being drawn, with the same soft
+   sweep as the hotel drawing, then the roses beneath them */
+.hands{position:relative;width:min(100%,420px);aspect-ratio:1300/704;margin:22px auto 0;pointer-events:none}
+.hands i{position:absolute;inset:0;background:0 0/100% 100% no-repeat;
+  -webkit-mask:linear-gradient(to right,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;mask:linear-gradient(to right,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;
+  transition:-webkit-mask-position 2.6s var(--ease-io),mask-position 2.6s var(--ease-io)}
+.hands .hd-hands{background-image:url(hands-hands.webp)}
+.hands .hd-flowers{background-image:url(hands-flowers.webp);
+  -webkit-mask-image:linear-gradient(to top,#000 40%,transparent 60%);mask-image:linear-gradient(to top,#000 40%,transparent 60%);
+  -webkit-mask-size:100% 250%;mask-size:100% 250%;-webkit-mask-position:0 0;mask-position:0 0;transition-delay:1.6s}
+.hands.show .hd-hands{-webkit-mask-position:0 0;mask-position:0 0}
+.hands.show .hd-flowers{-webkit-mask-position:0 100%;mask-position:0 100%}
 .map{position:relative;margin:24px auto 0;width:min(100%,400px);aspect-ratio:4/3.2;border-radius:16px;overflow:hidden;border:1px solid rgba(176,138,82,.6);
   box-shadow:0 18px 40px -20px rgba(90,40,20,.6);background:#f1e9df}
 .map iframe{width:100%;height:100%;border:0;display:block}
@@ -414,7 +442,7 @@ body:not(.inside) #inv{opacity:0}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.25s!important;transition-delay:0s!important}
-  .env-box,.env-light::before{animation:none!important}
+  .env-box,.env-light::before,.hotel .hl{animation:none!important}
 }
 </style>
 </head>
@@ -481,10 +509,8 @@ body:not(.inside) #inv{opacity:0}
       <div class="tile"><div class="tile-box"><b class="sm">January</b><canvas></canvas></div><small>Month</small></div>
       <div class="tile"><div class="tile-box"><b class="sm">2027</b><canvas></canvas></div><small>Year</small></div>
     </div>
-    <div class="date-after" id="dateAfter">
-      <span class="iv-caps">On Friday</span>
-      <span class="iv-serif">From 10.00 AM to 3.30 PM</span>
-      <span class="iv-serif">(Poruwa ceremony at 9.25 AM)</span>
+    <div class="hands" id="hands" role="img" aria-label="The bride and groom holding hands, with roses">
+      <i class="hd-hands"></i><i class="hd-flowers"></i>
     </div>
   </section>
 
@@ -575,6 +601,9 @@ body:not(.inside) #inv{opacity:0}
     <span class="iv-caps rv" style="--d:.2s">At</span>
     <span class="iv-caps venue rv" style="--d:.3s">Waters Edge</span>
     <span class="iv-caps rv" style="--d:.4s">Battaramulla</span>
+    <div class="hotel rv" style="--d:.45s" role="img" aria-label="Line drawing of the hotel by the water">
+      <i class="hl hl-bld"></i><i class="hl hl-palm"></i><i class="hl hl-tree"></i><i class="hl hl-water"></i><i class="hl hl-birds"></i>
+    </div>
     <div class="map rv" style="--d:.5s">
       <iframe id="mapFrame" title="Map of Waters Edge, Battaramulla" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=Waters%20Edge%2C%20Battaramulla&amp;z=15&amp;output=embed"></iframe>
       <a class="open-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Waters+Edge+Battaramulla" target="_blank" rel="noopener">Open in Maps ↗</a>
@@ -866,7 +895,7 @@ body:not(.inside) #inv{opacity:0}
     e.target.classList.add('in'); io.unobserve(e.target);
     if (e.target.classList.contains('map')) { const f = $('#mapFrame'); if (!f.src) f.src = f.dataset.src; }
   }), { rootMargin: '0px 0px -12% 0px', threshold: .01 });
-  function watch() { $$('.rv, .sp, .rose, .tl-item, .card-arch', inv).forEach(el => { if (!hero.contains(el)) io.observe(el); }); }
+  function watch() { $$('.rv, .sp, .rose, .tl-item, .card-arch, .hotel', inv).forEach(el => { if (!hero.contains(el)) io.observe(el); }); }
 
   // the timeline line fills as the guest scrolls past it
   const tl = $('#tl'), tlFill = $('#tlFill');
@@ -913,6 +942,14 @@ body:not(.inside) #inv{opacity:0}
   (function scratchTiles() {
     const boxes = $$('.tile-box', inv);
     let left = boxes.length;
+    // once all three tiles are scratched, the hands reach in and meet, with a little gold sparkle
+    function allRevealed() {
+      const hands = $('#hands');
+      setTimeout(() => {
+        hands.classList.add('show');
+        setTimeout(() => { const r = hands.getBoundingClientRect(); sparkle(r.left + r.width * .5, r.top + r.height * .45, 26); }, reduce ? 0 : 2000);
+      }, 450);
+    }
     boxes.forEach((box, idx) => {
       const c = $('canvas', box), g = c.getContext('2d', { willReadFrequently: true });
       let done = false, touched = false, drawing = false, last = null, moves = 0;
@@ -952,7 +989,7 @@ body:not(.inside) #inv{opacity:0}
         box.classList.add('done');
         const r = box.getBoundingClientRect();
         sparkle(r.left + r.width / 2, r.top + r.height / 2, 22);
-        if (--left === 0) setTimeout(() => $('#dateAfter').classList.add('show'), 500);
+        if (--left === 0) allRevealed();
       }
       c.addEventListener('pointerdown', e => {
         if (done) return;
@@ -1002,8 +1039,10 @@ body:not(.inside) #inv{opacity:0}
     // guest links always point at the public website (the og:url address), even when this page is
     // opened from the computer, so WhatsApp can show the envelope preview and the guest can open it
     const SITE = (document.querySelector('meta[property="og:url"]') || {}).content
-      || 'https://kave-shanshana.wedding-ks-2027.workers.dev/';
-    const linkFor = n => SITE + '?guest=' + encodeURIComponent(n);
+      || 'https://kaveesha-shanshana.wedding-ks-2027.workers.dev/';
+    // '&i=2' makes every link new to WhatsApp, so none reuse a 'no picture' preview remembered from
+    // when the site was down (the page only reads the guest name)
+    const linkFor = n => SITE + '?guest=' + encodeURIComponent(n) + '&i=2';
     const need = () => {
       const n = compose();
       if (!n) { input.focus(); input.placeholder = 'Please type the guest name first'; return null; }
@@ -1021,7 +1060,7 @@ body:not(.inside) #inv{opacity:0}
     $('#waBtn').addEventListener('click', () => {
       const n = need(); if (!n) return;
       const text = 'Dear ' + n + ',\n\nTogether with their parents, *Kaveesha & Shanshana* request the honour of your presence to celebrate their wedding.\n\n'
-        + '🗓 Friday, 29th January 2027\n⏰ 10.00 AM – 3.30 PM (Poruwa ceremony at 9.25 AM)\n📍 At Waters Edge, Battaramulla\n\n'
+        + '🗓️ Friday, 29th January 2027\n⏰ 10.00 AM – 3.30 PM (Poruwa ceremony at 9.25 AM)\n📍 At Waters Edge, Battaramulla\n\n'
         + 'Your personal invitation 💌\n' + linkFor(n) + '\n\nKindly RSVP by 10th January.';
       open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank');
     });
