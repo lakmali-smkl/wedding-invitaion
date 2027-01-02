@@ -346,27 +346,15 @@ body:not(.inside) #inv{opacity:0}
 
 /* ---- location ---- */
 .venue{font-family:'Alex Brush',cursive;font-size:clamp(2.3rem,10vw,3rem);color:var(--wine);letter-spacing:0;text-transform:none;font-weight:400;line-height:1.2;margin-top:10px;padding:0}
-/* the venue: the line drawing appears as if being drawn, part by part (building, palms, tree,
-   water, birds), each revealed by a soft sweep; then the water ripples and the birds drift */
-.hotel{position:relative;display:block;width:min(100%,400px);aspect-ratio:900/500;margin:22px auto 0}
-.hl{position:absolute;inset:0;background:url(hotel.webp) 0 0/100% 100% no-repeat;
-  -webkit-mask:linear-gradient(to top,#000 40%,transparent 60%) 0 0/100% 250% no-repeat;mask:linear-gradient(to top,#000 40%,transparent 60%) 0 0/100% 250% no-repeat;
-  transition:-webkit-mask-position 2.6s var(--ease-io),mask-position 2.6s var(--ease-io)}
-.hotel.in .hl{-webkit-mask-position:0 100%;mask-position:0 100%}
-.hl-water,.hl-birds{-webkit-mask-image:linear-gradient(to right,#000 40%,transparent 60%);mask-image:linear-gradient(to right,#000 40%,transparent 60%);
-  -webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
-.hotel.in .hl-water,.hotel.in .hl-birds{-webkit-mask-position:0 0;mask-position:0 0}
-.hl-palm{clip-path:polygon(0 0,29% 0,29% 22%,21% 22%,21% 76.6%,0 76.6%);transition-delay:1s}
-.hl-bld{clip-path:polygon(29% 0,50% 0,50% 15%,76% 15%,76% 0,84% 0,84% 76.6%,21% 76.6%,21% 22%,29% 22%);transition-delay:.2s}
-.hl-tree{clip-path:polygon(84% 0,100% 0,100% 76.6%,84% 76.6%);transition-delay:1.5s}
-.hl-water{clip-path:polygon(0 76.6%,100% 76.6%,100% 100%,0 100%);transition-delay:2s}
-.hl-birds{clip-path:polygon(50% 0,76% 0,76% 15%,50% 15%);transition-delay:2.8s}
-.hotel.in .hl-water{animation:ripple 4s ease-in-out 5s infinite alternate}
-.hotel.in .hl-birds{animation:glide 6s ease-in-out 5.5s infinite alternate}
-@keyframes ripple{to{transform:translateX(5px)}}
-@keyframes glide{to{transform:translate(-6px,-4px)}}
+/* the hall: a gold line drawing that appears as if being drawn (soft left-to-right sweep) */
+.hall{position:relative;display:block;width:min(100%,420px);aspect-ratio:1000/560;margin:22px auto 0}
+.hall i{position:absolute;inset:0;background:url(hall.webp) 0 0/100% 100% no-repeat;
+  -webkit-mask:linear-gradient(to right,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;mask:linear-gradient(to right,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;
+  transition:-webkit-mask-position 3s var(--ease-io) .3s,mask-position 3s var(--ease-io) .3s}
+.hall.in i{-webkit-mask-position:0 0;mask-position:0 0}
+.hall-name{display:block;margin-top:10px;font-family:'Alex Brush',cursive;font-size:clamp(1.9rem,8vw,2.4rem);color:var(--wine);line-height:1.2}
 /* after the date is scratched: the clasped hands appear as if being drawn, with the same soft
-   sweep as the hotel drawing, then the roses beneath them */
+   left-to-right sweep, then the roses beneath them */
 .hands{position:relative;width:min(100%,420px);aspect-ratio:1300/704;margin:22px auto 0;pointer-events:none}
 .hands i{position:absolute;inset:0;background:0 0/100% 100% no-repeat;
   -webkit-mask:linear-gradient(to right,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;mask:linear-gradient(to right,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;
@@ -442,7 +430,7 @@ body:not(.inside) #inv{opacity:0}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.25s!important;transition-delay:0s!important}
-  .env-box,.env-light::before,.hotel .hl{animation:none!important}
+  .env-box,.env-light::before{animation:none!important}
 }
 </style>
 </head>
@@ -601,9 +589,8 @@ body:not(.inside) #inv{opacity:0}
     <span class="iv-caps rv" style="--d:.2s">At</span>
     <span class="iv-caps venue rv" style="--d:.3s">Waters Edge</span>
     <span class="iv-caps rv" style="--d:.4s">Battaramulla</span>
-    <div class="hotel rv" style="--d:.45s" role="img" aria-label="Line drawing of the hotel by the water">
-      <i class="hl hl-bld"></i><i class="hl hl-palm"></i><i class="hl hl-tree"></i><i class="hl hl-water"></i><i class="hl hl-birds"></i>
-    </div>
+    <div class="hall rv" style="--d:.45s" role="img" aria-label="Line drawing of the wedding hall"><i></i></div>
+    <span class="hall-name rv" style="--d:.6s">View Hall</span>
     <div class="map rv" style="--d:.5s">
       <iframe id="mapFrame" title="Map of Waters Edge, Battaramulla" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=Waters%20Edge%2C%20Battaramulla&amp;z=15&amp;output=embed"></iframe>
       <a class="open-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Waters+Edge+Battaramulla" target="_blank" rel="noopener">Open in Maps ↗</a>
@@ -895,7 +882,7 @@ body:not(.inside) #inv{opacity:0}
     e.target.classList.add('in'); io.unobserve(e.target);
     if (e.target.classList.contains('map')) { const f = $('#mapFrame'); if (!f.src) f.src = f.dataset.src; }
   }), { rootMargin: '0px 0px -12% 0px', threshold: .01 });
-  function watch() { $$('.rv, .sp, .rose, .tl-item, .card-arch, .hotel', inv).forEach(el => { if (!hero.contains(el)) io.observe(el); }); }
+  function watch() { $$('.rv, .sp, .rose, .tl-item, .card-arch, .hall', inv).forEach(el => { if (!hero.contains(el)) io.observe(el); }); }
 
   // the timeline line fills as the guest scrolls past it
   const tl = $('#tl'), tlFill = $('#tlFill');
