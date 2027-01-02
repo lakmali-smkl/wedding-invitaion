@@ -1047,7 +1047,7 @@ body:not(.inside) #inv{opacity:0}
     $('#waBtn').addEventListener('click', () => {
       const n = need(); if (!n) return;
       const text = 'Dear ' + n + ',\n\nTogether with their parents, *Kaveesha & Shanshana* request the honour of your presence to celebrate their wedding.\n\n'
-        + '🗓️ Friday, 29th January 2027\n⏰ 10.00 AM – 3.30 PM (Poruwa ceremony at 9.25 AM)\n📍 At Waters Edge, Battaramulla\n\n'
+        + '🗓️ Friday, 29th January 2027\n\n⏰ 9.25 AM – Outdoor Poruwa Ceremony\n⏰ 10.00 AM – 3.30 PM – Wedding Celebration\n\n📍 Waters Edge, Battaramulla\n\n'
         + 'Your personal invitation 💌\n' + linkFor(n) + '\n\nKindly RSVP by 10th January.';
       open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank');
     });
